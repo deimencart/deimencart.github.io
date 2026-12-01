@@ -3725,7 +3725,7 @@ h1, h2, h3, h4, h5, h6, #header h1, #header h2 {
 .current-project-card .image img {
 	width: 100% !important;
 	height: 100% !important;
-	object-fit: cover !important;
+	object-fit: contain !important;
 	object-position: center !important;
 	display: block !important;
 	border: 0 !important;
@@ -4025,5 +4025,346 @@ table td strong {
 	table tbody td:nth-child(3) div[style*="display: flex"] a {
 		width: 72px !important;
 		height: 72px !important;
+	}
+}
+
+
+/* ==========================================================================
+   Thesis Roadmap & Chapters Virtual Timeline (#timeline)
+   ========================================================================== */
+
+#timeline {
+	font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.timeline-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 1.5em;
+	flex-wrap: wrap;
+	margin-bottom: 1.5em;
+}
+
+.timeline-header h3 {
+	font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif !important;
+	font-weight: 500 !important;
+	letter-spacing: -0.02em !important;
+	margin-bottom: 0.35em !important;
+}
+
+.timeline-header p {
+	margin: 0 !important;
+	max-width: 42em;
+	color: #64748b;
+	font-size: 0.92em;
+	font-weight: 400;
+	line-height: 1.6;
+}
+
+.timeline-tabs {
+	display: inline-flex;
+	background: #f1f5f9;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 0.25em;
+	gap: 0.25em;
+	flex-shrink: 0;
+}
+
+.timeline-tab {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: #475569;
+	font-family: inherit;
+	font-size: 0.82em;
+	font-weight: 700;
+	padding: 0.55em 1.05em;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+	height: auto !important;
+	line-height: 1.3 !important;
+	letter-spacing: 0.02em;
+}
+
+.timeline-tab:hover {
+	color: #0f172a;
+}
+
+.timeline-tab.active {
+	background: #ffffff;
+	color: #1d4ed8;
+	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+
+.timeline-progress-wrap {
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 1em 1.25em;
+	margin-bottom: 2em;
+}
+
+.timeline-progress-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1em;
+	flex-wrap: wrap;
+	font-size: 0.86em;
+	color: #334155;
+	margin-bottom: 0.6em;
+}
+
+.timeline-progress-bar {
+	width: 100%;
+	height: 8px;
+	background: #e2e8f0;
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.timeline-progress-fill {
+	height: 100%;
+	background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+	border-radius: 999px;
+	transition: width 0.4s ease;
+}
+
+.timeline-panel {
+	display: none;
+}
+
+.timeline-panel.active {
+	display: block;
+}
+
+.v-timeline {
+	position: relative;
+	padding-left: 2.1em;
+	margin: 0.5em 0 0 0;
+}
+
+.v-timeline::before {
+	content: "";
+	position: absolute;
+	left: 0.55em;
+	top: 0.6em;
+	bottom: 0.6em;
+	width: 2px;
+	background: #cbd5e1;
+}
+
+.v-timeline-item {
+	position: relative;
+	margin-bottom: 1.35em;
+}
+
+.v-timeline-item:last-child {
+	margin-bottom: 0;
+}
+
+.v-timeline-marker {
+	position: absolute;
+	left: -2.05em;
+	top: 1.15em;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #ffffff;
+	border: 3px solid #94a3b8;
+	z-index: 1;
+}
+
+.v-timeline-item.is-done .v-timeline-marker {
+	background: #10b981;
+	border-color: #d1fae5;
+	box-shadow: 0 0 0 2px #10b981;
+}
+
+.v-timeline-item.is-active .v-timeline-marker {
+	background: #ef4444;
+	border-color: #fee2e2;
+	box-shadow: 0 0 0 2px #ef4444;
+	animation: pulse-rec 1.8s infinite ease-in-out;
+}
+
+.v-timeline-item.is-progress .v-timeline-marker {
+	background: #ffffff;
+	border-color: #3b82f6;
+}
+
+.v-timeline-item.is-pending .v-timeline-marker {
+	background: #ffffff;
+	border-color: #cbd5e1;
+}
+
+.v-timeline-content {
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 1.15em 1.4em;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.v-timeline-content.has-thumb {
+	display: flex;
+	align-items: center;
+	gap: 1.15em;
+	padding: 0.95em 1.2em;
+}
+
+.v-thumb {
+	display: block;
+	width: 112px;
+	height: 78px;
+	border-radius: 6px;
+	overflow: hidden;
+	border: 1px solid #cbd5e1;
+	background: #0f172a;
+	flex-shrink: 0;
+}
+
+.v-thumb.v-thumb-wide {
+	width: 156px;
+}
+
+.v-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.25s ease;
+}
+
+.v-thumb.v-thumb-wide img {
+	object-fit: contain;
+}
+
+.v-thumb:hover img {
+	transform: scale(1.05);
+}
+
+.v-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.v-timeline-content:hover {
+	border-color: #93c5fd;
+	box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+	transform: translateY(-1px);
+}
+
+.v-timeline-item.is-active .v-timeline-content {
+	border-color: #3b82f6;
+	background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+	box-shadow: 0 6px 20px rgba(37, 99, 235, 0.1);
+}
+
+.v-timeline-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75em;
+	flex-wrap: wrap;
+	margin-bottom: 0.45em;
+}
+
+.v-phase-code {
+	font-size: 0.72em;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: #94a3b8;
+}
+
+.v-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	font-size: 0.72em;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	padding: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+.v-badge.badge-done {
+	color: #059669;
+}
+
+.v-badge.badge-active {
+	color: #dc2626;
+	background: transparent !important;
+	padding: 0 !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.badge-active .rec-dot {
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #ef4444;
+	animation: pulse-rec 1.8s infinite ease-in-out;
+}
+
+.badge-progress {
+	color: #2563eb;
+}
+
+.badge-pending {
+	color: #64748b;
+}
+
+.v-timeline-content h4 {
+	font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif !important;
+	margin: 0 0 0.3em 0 !important;
+	font-size: 1.05em !important;
+	font-weight: 500 !important;
+	letter-spacing: -0.01em !important;
+	color: #0f172a !important;
+}
+
+.v-timeline-content p {
+	margin: 0 !important;
+	font-size: 0.88em !important;
+	font-weight: 400 !important;
+	line-height: 1.58 !important;
+	color: #64748b !important;
+}
+
+@media screen and (max-width: 736px) {
+	.v-timeline {
+		padding-left: 1.65em;
+	}
+	.v-timeline::before {
+		left: 0.42em;
+	}
+	.v-timeline-marker {
+		left: -1.65em;
+		width: 12px;
+		height: 12px;
+	}
+	.v-timeline-content {
+		padding: 1em 1.1em;
+	}
+	.v-timeline-content.has-thumb {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.85em;
+	}
+	.v-thumb {
+		width: 100%;
+		height: 140px;
 	}
 }

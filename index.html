@@ -10,7 +10,10 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<meta name="description" content="Personal portfolio and research in robotic manipulation, GPU physics simulation (Genesis World), computer vision, and autonomous field robotics (ROS 2)." />
-		<link rel="stylesheet" href="assets/css/main.css?v=2" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="assets/css/main.css?v=8" />
 	</head>
 	<body class="is-preload">
 
@@ -24,6 +27,7 @@
 				<nav id="nav">
 					<ul>
 						<li><a href="#one" class="active">About</a></li>
+						<li><a href="#timeline">Thesis Timeline</a></li>
 						<li><a href="#two">Paper Reproductions</a></li>
 						<li><a href="#three">Robot Workshops</a></li>
 						<li><a href="#four">Experience & Industry</a></li>
@@ -60,13 +64,142 @@
 									<!-- Current Project Showcase (Master's Thesis) -->
 									<div class="current-project-card">
 										<div class="image">
-											<img src="images/unizar_ur10e_grasp.jpg" alt="Master's Thesis &mdash; Robot Manipulation for Garment Folding" />
+											<img src="images/sim_approach_demo.gif" alt="Master's Thesis &mdash; 3-Camera Visual Approach Simulation Demo" />
 										</div>
 										<div class="inner">
 											<p class="project-tag"><span class="rec-dot"></span>[Current Project] &mdash; Master's Thesis</p>
 											<h4>Robot Manipulation for Garment Folding</h4>
-											<p>Currently in active development using Genesis World at Universidad de Zaragoza (UNIZAR).</p>
+											<p>Currently in active development using Genesis World at Universidad de Zaragoza (UNIZAR). <a href="#timeline" class="scrolly">View thesis chapters &darr;</a></p>
 										</div>
+									</div>
+								</div>
+							</section>
+
+						<!-- Section Timeline: Thesis Chapters -->
+							<section id="timeline">
+								<div class="container">
+									<div class="timeline-header">
+										<div>
+											<h3>Master's Thesis Chapters</h3>
+											<p>Visual overview of the thesis structure and where the writing stands today (SAC folding policy completed in simulation; Sim-to-Real tests and benchmarks still open).</p>
+										</div>
+									</div>
+
+									<!-- Overall Progress Bar -->
+									<div class="timeline-progress-wrap">
+										<div class="timeline-progress-meta">
+											<span><strong>Current Focus:</strong> Chapters 3 &amp; 4 &mdash; Drafting Methodology &amp; Setup</span>
+											<span><strong>In Progress</strong></span>
+										</div>
+										<div class="timeline-progress-bar">
+											<div class="timeline-progress-fill" style="width: 45%;"></div>
+										</div>
+									</div>
+
+									<div class="v-timeline">
+
+										<div class="v-timeline-item is-pending">
+											<div class="v-timeline-marker"></div>
+											<div class="v-timeline-content has-thumb">
+												<a href="images/unizar_ur10e_grasp.jpg" target="_blank" class="v-thumb" title="UR10e Garment Folding Setup">
+													<img src="images/unizar_ur10e_grasp.jpg" alt="UR10e Garment Folding Setup" />
+												</a>
+												<div class="v-body">
+													<div class="v-timeline-top">
+														<span class="v-badge badge-pending">Not Started</span>
+														<span class="v-phase-code">Chapter 1</span>
+													</div>
+													<h4>Introduction</h4>
+													<p>Big-picture motivation for robotic garment folding, main goals, and how the thesis is organized.</p>
+												</div>
+											</div>
+										</div>
+
+										<div class="v-timeline-item is-done">
+											<div class="v-timeline-marker"></div>
+											<div class="v-timeline-content has-thumb">
+												<a href="images/unizar_cloth_drape.jpg" target="_blank" class="v-thumb" title="Cloth Physics &amp; Background">
+													<img src="images/unizar_cloth_drape.jpg" alt="Cloth Physics Simulation" />
+												</a>
+												<div class="v-body">
+													<div class="v-timeline-top">
+														<span class="v-badge badge-done">Drafted</span>
+														<span class="v-phase-code">Chapter 2</span>
+													</div>
+													<h4>Background &amp; State of the Art</h4>
+													<p>Overview of cloth simulation, visual perception for textiles, and robot learning methods.</p>
+												</div>
+											</div>
+										</div>
+
+										<div class="v-timeline-item is-active">
+											<div class="v-timeline-marker"></div>
+											<div class="v-timeline-content has-thumb">
+												<a href="images/methodology_aruco_alphashape.gif?v=2" target="_blank" class="v-thumb" title="Real Dataset: ArUco / AprilTag Calibration &amp; Yellow Alpha-Shape Boundary">
+													<img src="images/methodology_aruco_alphashape.gif?v=2" alt="Real Dataset with ArUco Markers and Yellow Alpha-Shape Boundary" />
+												</a>
+												<div class="v-body">
+													<div class="v-timeline-top">
+														<span class="v-badge badge-active"><span class="rec-dot"></span>Drafting</span>
+														<span class="v-phase-code">Chapter 3</span>
+													</div>
+													<h4>Methodology &amp; System Architecture</h4>
+													<p>How the system combines simulation, visual perception, and motion planning. Currently being drafted.</p>
+												</div>
+											</div>
+										</div>
+
+										<div class="v-timeline-item is-active">
+											<div class="v-timeline-marker"></div>
+											<div class="v-timeline-content has-thumb">
+												<a href="images/unizar_parallel_sim.jpg" target="_blank" class="v-thumb" title="Parallel Simulation &amp; SAC Policy">
+													<img src="images/unizar_parallel_sim.jpg" alt="Parallel Simulation in Genesis" />
+												</a>
+												<div class="v-body">
+													<div class="v-timeline-top">
+														<span class="v-badge badge-active"><span class="rec-dot"></span>Drafting</span>
+														<span class="v-phase-code">Chapter 4</span>
+													</div>
+													<h4>System Implementation &amp; Setup</h4>
+													<p>Simulation workcell and completed SAC folding policy, alongside the ongoing camera setup.</p>
+												</div>
+											</div>
+										</div>
+
+										<div class="v-timeline-item is-pending">
+											<div class="v-timeline-marker"></div>
+											<div class="v-timeline-content has-thumb">
+												<a href="images/unizar_cloth_table.jpg" target="_blank" class="v-thumb" title="Evaluation &amp; Sim-to-Real">
+													<img src="images/unizar_cloth_table.jpg" alt="Garment on Table" />
+												</a>
+												<div class="v-body">
+													<div class="v-timeline-top">
+														<span class="v-badge badge-pending">Pending</span>
+														<span class="v-phase-code">Chapter 5</span>
+													</div>
+													<h4>Experimental Results &amp; Evaluation</h4>
+													<p>Benchmarks and real-robot Sim-to-Real tests are still open and under evaluation.</p>
+												</div>
+											</div>
+										</div>
+
+										<div class="v-timeline-item is-pending">
+											<div class="v-timeline-marker"></div>
+											<div class="v-timeline-content has-thumb">
+												<a href="images/real_lab_setup.jpg" target="_blank" class="v-thumb" title="Real Lab Setup (UR10e + Campero + Dual Camera)">
+													<img src="images/real_lab_setup.jpg" alt="Real Lab Setup with UR10e, Campero, and Dual Camera" />
+												</a>
+												<div class="v-body">
+													<div class="v-timeline-top">
+														<span class="v-badge badge-pending">Pending</span>
+														<span class="v-phase-code">Chapter 6</span>
+													</div>
+													<h4>Conclusions &amp; Future Work</h4>
+													<p>Final takeaways, current limitations, and next steps once experiments are completed.</p>
+												</div>
+											</div>
+										</div>
+
 									</div>
 								</div>
 							</section>
